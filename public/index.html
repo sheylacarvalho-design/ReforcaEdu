@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReforçaEdu | Gestão de Reforço Escolar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="authView" class="auth-wrap">
+  <section class="auth-card">
+    <div class="brand-mark">RE</div><p class="eyebrow">ORGANIZAÇÃO QUE ENSINA</p>
+    <h1>ReforçaEdu</h1><p class="muted">Seu espaço para organizar alunos, aulas e pagamentos.</p>
+    <div class="tabs"><button class="tab active" data-auth="login">Entrar</button><button class="tab" data-auth="register">Criar conta</button></div>
+    <form id="authForm">
+      <div id="nameField" class="field hidden"><label>Nome completo</label><input name="nome" autocomplete="name"></div>
+      <div class="field"><label>E-mail</label><input name="email" type="email" required autocomplete="email"></div>
+      <div id="phoneField" class="field hidden"><label>Telefone</label><input name="telefone" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label>Senha</label><input name="senha" type="password" minlength="8" required autocomplete="current-password"></div>
+      <button class="primary full" id="authSubmit">Entrar no sistema</button>
+    </form>
+    <p id="authMessage" class="message"></p>
+    <small>Ambiente demonstrativo. Crie sua conta para começar.</small>
+  </section>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark small">RE</span><div><b>ReforçaEdu</b><small>Gestão escolar</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ <span>Visão geral</span></button>
+      <button class="nav" data-page="students">♙ <span>Alunos</span></button>
+      <button class="nav" data-page="lessons">▣ <span>Agenda de aulas</span></button>
+      <button class="nav" data-page="payments">R$ <span>Pagamentos</span></button>
+    </nav>
+    <div class="side-bottom"><div class="user-dot">P</div><div class="user-info"><b id="sideName">Professor</b><small>Conta do professor</small></div><button id="logout" title="Sair">↪</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h2 id="pageTitle">Visão geral</h2></div><div class="date-chip" id="today"></div></header>
+    <div id="toast" class="toast"></div>
+    <section id="dashboardPage" class="page">
+      <div class="welcome"><div><p class="eyebrow light">BEM-VINDA AO SEU PAINEL</p><h1>Olá, <span id="welcomeName">professor(a)</span>!</h1><p>Veja um resumo da organização do seu reforço escolar.</p></div><div class="welcome-art">✎</div></div>
+      <div class="stats">
+        <article class="stat"><span class="stat-icon blue">♙</span><small>Alunos ativos</small><strong id="statStudents">0</strong><small class="muted">cadastrados</small></article>
+        <article class="stat"><span class="stat-icon purple">▣</span><small>Aulas agendadas</small><strong id="statLessons">0</strong><small class="muted">na agenda</small></article>
+        <article class="stat"><span class="stat-icon orange">R$</span><small>Pagamentos pendentes</small><strong id="statPending">R$ 0,00</strong><small class="muted">valor em aberto</small></article>
+      </div>
+      <div class="section-head"><div><h3>Comece por aqui</h3><p class="muted">Acesse rapidamente as principais funções.</p></div></div>
+      <div class="quick-grid"><button class="quick" data-goto="students"><b>＋</b><strong>Cadastrar aluno</strong><small>Adicione um novo estudante</small></button><button class="quick" data-goto="lessons"><b>▣</b><strong>Agendar aula</strong><small>Organize seus horários</small></button><button class="quick" data-goto="payments"><b>R$</b><strong>Registrar pagamento</strong><small>Acompanhe os recebimentos</small></button></div>
+      <div class="note"><b>Dica de organização</b><p>Cadastre primeiro seus alunos. Depois, você poderá vinculá-los às aulas e aos pagamentos.</p></div>
+    </section>
+    <section id="studentsPage" class="page hidden">
+      <div class="section-head"><div><h3>Alunos cadastrados</h3><p class="muted">Gerencie os dados dos seus estudantes.</p></div><button class="primary" id="newStudent">＋ Novo aluno</button></div>
+      <div class="toolbar"><input id="studentSearch" placeholder="Pesquisar aluno pelo nome..."><span id="studentCount" class="muted"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Série</th><th>Contato</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="studentsRows"></tbody></table></div>
+      <form id="studentForm" class="form-panel hidden">
+        <div class="section-head"><div><h3 id="studentFormTitle">Novo aluno</h3><p class="muted">Preencha os dados abaixo.</p></div><button type="button" class="ghost" data-close="studentForm">Fechar ×</button></div>
+        <input type="hidden" name="id_aluno">
+        <div class="form-grid"><div class="field"><label>Nome *</label><input name="nome" required></div><div class="field"><label>E-mail</label><input name="email" type="email"></div><div class="field"><label>Telefone</label><input name="telefone"></div><div class="field"><label>Série escolar</label><input name="serie_escolar" placeholder="Ex.: 5º ano"></div><div class="field span2"><label>Observações</label><textarea name="observacoes" rows="2"></textarea></div></div>
+        <button class="primary">Salvar aluno</button>
+      </form>
+    </section>
+    <section id="lessonsPage" class="page hidden">
+      <div class="section-head"><div><h3>Agenda de aulas</h3><p class="muted">Agende e acompanhe os atendimentos.</p></div><button class="primary" id="newLesson">＋ Agendar aula</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Data e horário</th><th>Aluno</th><th>Conteúdo</th><th>Duração</th><th>Status</th><th>Ação</th></tr></thead><tbody id="lessonsRows"></tbody></table></div>
+      <form id="lessonForm" class="form-panel hidden">
+        <div class="section-head"><div><h3>Agendar nova aula</h3><p class="muted">O sistema verifica conflitos de horário.</p></div><button type="button" class="ghost" data-close="lessonForm">Fechar ×</button></div>
+        <div class="form-grid"><div class="field"><label>Aluno *</label><select name="id_aluno" required></select></div><div class="field"><label>Data e hora *</label><input name="data_hora_inicio" type="datetime-local" required></div><div class="field"><label>Duração (minutos) *</label><input name="duracao_minutos" type="number" min="1" value="60" required></div><div class="field"><label>Conteúdo *</label><input name="conteudo" required placeholder="Ex.: Frações"></div></div>
+        <button class="primary">Salvar agendamento</button>
+      </form>
+    </section>
+    <section id="paymentsPage" class="page hidden">
+      <div class="section-head"><div><h3>Controle de pagamentos</h3><p class="muted">Registre valores e acompanhe pendências.</p></div><button class="primary" id="newPayment">＋ Novo pagamento</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Valor</th><th>Vencimento</th><th>Forma</th><th>Status</th><th>Ação</th></tr></thead><tbody id="paymentsRows"></tbody></table></div>
+      <form id="paymentForm" class="form-panel hidden">
+        <div class="section-head"><div><h3>Registrar pagamento</h3><p class="muted">O lançamento começa como pendente.</p></div><button type="button" class="ghost" data-close="paymentForm">Fechar ×</button></div>
+        <div class="form-grid"><div class="field"><label>Aluno *</label><select name="id_aluno" required></select></div><div class="field"><label>Valor (R$) *</label><input name="valor" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Data de vencimento *</label><input name="data_vencimento" type="date" required></div><div class="field"><label>Forma de pagamento</label><select name="forma_pagamento"><option value="">Não definida</option><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Cartão</option></select></div><div class="field span2"><label>Descrição</label><input name="descricao" placeholder="Ex.: Aula particular"></div></div>
+        <button class="primary">Salvar pagamento</button>
+      </form>
+    </section>
+    <footer>ReforçaEdu • MVP acadêmico • Dados armazenados localmente no banco SQLite</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
